@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Max Hospital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h2>Admit Form</h2>
+
+    <form id="admitForm" onsubmit="admitForm(event)">
+      <div>
+        <label>Patient Name:</label>
+        <input type="text" id="name" required oninput="capitalizeWords(this)" />
+      </div>
+
+      <div>
+        <label>Age:</label>
+        <input type="number" id="age" required />
+      </div>
+
+      <div>
+        <label>Gender:</label>
+        <select id="gender" required>
+          <option value="">--Select--</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Contact Number:</label>
+        <input type="text" id="contact" required />
+      </div>
+
+      <div>
+        <label>Address:</label>
+        <textarea id="address" rows="3" required></textarea>
+      </div>
+
+      <div>
+        <label>Admit Date:</label>
+        <input type="date" id="admitDate" required />
+      </div>
+
+      <div>
+        <label>Admit Time:</label>
+        <input type="time" id="admitTime" required />
+      </div>
+
+      <div>
+        <label>Department:</label>
+        <select id="department" required>
+          <option value="">--Select--</option>
+          <option>General Medicine</option>
+          <option>Pediatrics</option>
+          <option>Orthopedics</option>
+          <option>ENT</option>
+          <option>Cardiology</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Consulting Doctor:</label>
+        <textarea
+          id="consultingdoctor"
+          rows="1"
+          required
+          oninput="capitalizeWords(this)"
+        ></textarea>
+      </div>
+
+      <div>
+        <label>Reason for Admit:</label>
+        <textarea id="reasonForAdmit" rows="2" required></textarea>
+      </div>
+
+      <div style="text-align: center">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+
+    <div id="form" style="display: none">
+      <h3>Patient Details</h3>
+      <p><strong>Patient Name:</strong> <span id="sName"></span></p>
+      <p><strong>Age:</strong> <span id="sAge"></span></p>
+      <p><strong>Gender:</strong> <span id="sGender"></span></p>
+      <p><strong>Contact Number:</strong> <span id="sContact"></span></p>
+      <p><strong>Address:</strong> <span id="sAddress"></span></p>
+      <p><strong>Admit Date:</strong> <span id="sAdmitDate"></span></p>
+      <p><strong>Admit Time:</strong> <span id="sAdmitTime"></span></p>
+      <p><strong>Department:</strong> <span id="sDepartment"></span></p>
+      <p>
+        <strong>Consulting Doctor:</strong> <span id="sConsultingDoctor"></span>
+      </p>
+      <p>
+        <strong>Reason for Admit:</strong> <span id="sReasonForAdmit"></span>
+      </p>
+    </div>
+
+    <div id="printBtn">
+      <button onclick="window.print()">Print</button>
+    </div>
+
+    <script>
+      function capitalizeWords(input) {
+        input.value = input.value
+          .toLowerCase()
+          .replace(/\b\w/g, function (letter) {
+            return letter.toUpperCase();
+          });
+      }
+
+      function admitForm(event) {
+        event.preventDefault();
+
+        document.getElementById("sName").textContent =
+          document.getElementById("name").value;
+        document.getElementById("sAge").textContent =
+          document.getElementById("age").value;
+        document.getElementById("sGender").textContent =
+          document.getElementById("gender").value;
+        document.getElementById("sContact").textContent =
+          document.getElementById("contact").value;
+        document.getElementById("sAddress").textContent =
+          document.getElementById("address").value;
+        document.getElementById("sAdmitDate").textContent =
+          document.getElementById("admitDate").value;
+        document.getElementById("sAdmitTime").textContent =
+          document.getElementById("admitTime").value;
+        document.getElementById("sDepartment").textContent =
+          document.getElementById("department").value;
+        document.getElementById("sConsultingDoctor").textContent =
+          document.getElementById("consultingdoctor").value;
+        document.getElementById("sReasonForAdmit").textContent =
+          document.getElementById("reasonForAdmit").value;
+
+        document.getElementById("form").style.display = "block";
+        document.getElementById("printBtn").style.display = "block";
+        document.getElementById("admitForm").style.display = "none";
+      }
+
+      window.onload = function () {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        document.getElementById("admitDate").value = `${year}-${month}-${day}`;
+
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        document.getElementById("admitTime").value = `${hours}:${minutes}`;
+      };
+    </script>
+  </body>
+</html>

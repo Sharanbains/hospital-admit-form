@@ -1,0 +1,102 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background-color: #eef2f3;
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+form,
+#form {
+  border: 2px solid #000;
+  background-color: #f9f9f9;
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto 20px auto;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+form div {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+button[type="submit"],
+#printBtn button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover,
+#printBtn button:hover {
+  background-color: #0056b3;
+}
+
+#printBtn {
+  display: none;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Patient Details styling */
+#form h3 {
+  text-align: center;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+#form p {
+  font-size: 15px;
+  margin: 8px 0;
+  color: #222;
+}
+
+@media print {
+  form,
+  #printBtn {
+    display: none !important;
+  }
+
+  #form {
+    border: none;
+    background: white;
+    box-shadow: none;
+  }
+
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  h2 {
+    display: none;
+  }
+}
